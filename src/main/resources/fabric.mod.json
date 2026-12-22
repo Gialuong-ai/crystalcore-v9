@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "crystal-cpvp",
+  "version": "${version}",
+  "name": "Obsidian Client (crystal-cpvp 1.21.4~1.21.11)",
+  "description": "Khung Fabric client mod: EventBus, ModuleManager, Setting, ConfigManager, GUI co ban.",
+  "authors": ["dj"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.crystalcpvp.CrystalCpvp"
+    ]
+  },
+  "mixins": [
+    "crystal-cpvp.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": ">=1.21.4 <=1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

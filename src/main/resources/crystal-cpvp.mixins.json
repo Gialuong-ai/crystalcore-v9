@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.crystalcpvp.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "MinecraftClientMixin",
+    "CameraMixin",
+    "EntityRenderDispatcherMixin",
+    "ClientPlayNetworkHandlerMixin",
+    "KeyboardMixin",
+    "TitleScreenMixin",
+    "ClientPlayerEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
