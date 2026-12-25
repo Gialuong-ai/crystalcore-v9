@@ -1,4 +1,4 @@
-name: Build Fabric Mod
+name: Build Fabric Mod 1.21.4
 
 on:
   push:
@@ -25,22 +25,21 @@ jobs:
           GRADLEW_PATH=$(find . -maxdepth 3 -name gradlew -type f | head -n 1)
           if [ -n "$GRADLEW_PATH" ]; then
             PROJECT_DIR=$(dirname "$GRADLEW_PATH")
-            echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
             chmod +x "$GRADLEW_PATH"
-            (cd "$PROJECT_DIR" && ./gradlew build --no-daemon)
+            CMD="./gradlew"
           else
-            echo "gradlew not found, checking build.gradle..."
             BUILD_FILE=$(find . -maxdepth 3 -name "build.gradle*" -type f | head -n 1)
             test -n "$BUILD_FILE"
             PROJECT_DIR=$(dirname "$BUILD_FILE")
-            echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
-            gradle -p "$PROJECT_DIR" build --no-daemon
+            CMD="gradle"
           fi
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          (cd "$PROJECT_DIR" && $CMD build --no-daemon)
 
       - name: Upload mod jar artifact
         uses: actions/upload-artifact@v5
         with:
-          name: crystalcore-v9-jar
+          name: crystalcore-v9-1.21.4
           if-no-files-found: error
           path: |
             ${{ env.PROJECT_DIR }}/build/libs/*.jar
